@@ -563,6 +563,32 @@ export const FOOTER_CONTENT = {
     { label: "Processus & Étapes", href: "#processus" },
     { label: "Le Vodun du Bénin", href: "#heritage" },
     { label: "Témoignages", href: "#temoignages" },
-    { label: "FAQ", href: "#faq" }
+    { label: "FAQ", href: "#faq" },
+    { label: "Blog", href: "/blog" }
   ]
+};
+
+// SEO & Elementor Integration Data
+export const ELEMENTOR_SEO_MAP = {
+  seo: {
+    metaTitle: "Medium Manu | Guidance Spirituelle Traditionnelle du Bénin",
+    metaDescription: "Accompagnement spirituel traditionnel au Bénin : retour affectif, déblocage, protection et voyance Fá. Consultations privées WhatsApp pour la France, Belgique, Suisse, Canada & USA.",
+    h1Text: "Accompagnement Spirituel Traditionnel & Guidance Ancestrale du Bénin",
+    keywords: "medium manu, retour affectif benin, deblocage spirituel, marabout benin serieux, voyance fa, protection spirituelle, vodun ouidah benin",
+    canonicalUrl: "https://medium-manu.com/",
+    ogImage: "https://medium-manu.com/og-image.jpg"
+  },
+  colorPaletteHex: [
+    { name: "Night Emerald (Fond)", hex: "#08120F" },
+    { name: "Deep Forest (Cards)", hex: "#0F261F" },
+    { name: "Antique Gold (Accents)", hex: "#C5A059" },
+    { name: "Light Gold (Glow)", hex: "#DFB86A" },
+    { name: "Warm Silver (Text)", hex: "#E2E8F0" },
+    { name: "WhatsApp Green", hex: "#25D366" }
+  ],
+  typography: {
+    headings: "Cormorant Garamond (Serif, 700 / 600)",
+    body: "Plus Jakarta Sans (Sans-serif, 400 / 500)",
+    subheadings: "Cinzel / Cormorant Garamond"
+  }
 };

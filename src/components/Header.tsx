@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { MessageCircle, Calendar, Menu, X, Facebook } from 'lucide-react';
 import { ModalType } from '../types';
 import { FOOTER_CONTENT } from '../data/content';
@@ -15,6 +16,8 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const isHome = location.pathname === '/';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,8 +32,7 @@ export const Header: React.FC<HeaderProps> = ({
     { label: "Accompagnements", href: "#accompagnements" },
     { label: "Processus", href: "#processus" },
     { label: "Tradition", href: "#heritage" },
-    { label: "À Propos", href: "#apropos" },
-    { label: "Témoignages", href: "#temoignages" },
+    { label: "Blog", href: "/blog" },
     { label: "FAQ", href: "#faq" }
   ];
 
@@ -49,7 +51,7 @@ export const Header: React.FC<HeaderProps> = ({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Logo Brand */}
-          <a href="#hero" className="flex items-center gap-3 group">
+          <Link to="/" className="flex items-center gap-3 group">
             <img
               src="/favicon.jpeg"
               alt="Medium Manu"
@@ -63,19 +65,23 @@ export const Header: React.FC<HeaderProps> = ({
                 Bénin • Guidance Ancestrale
               </span>
             </div>
-          </a>
+          </Link>
 
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center gap-6">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-soft hover:text-gold transition-colors duration-200"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const isExternal = link.href.startsWith('#');
+              const to = isExternal ? (isHome ? link.href : `/${link.href}`) : link.href;
+              return (
+                <Link
+                  key={link.href}
+                  to={to}
+                  className="text-sm font-medium text-soft hover:text-gold transition-colors duration-200"
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Actions CTA & Settings */}
@@ -119,16 +125,20 @@ export const Header: React.FC<HeaderProps> = ({
         {mobileMenuOpen && (
           <div className="lg:hidden bg-card-2 border-b border-gold px-4 pt-3 pb-6 space-y-3 animate-fadeIn">
             <div className="flex flex-col space-y-2">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2 rounded-md text-sm font-medium text-soft hover:bg-card-2 hover:text-gold"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {navLinks.map((link) => {
+                const isExternal = link.href.startsWith('#');
+                const to = isExternal ? (isHome ? link.href : `/${link.href}`) : link.href;
+                return (
+                  <Link
+                    key={link.href}
+                    to={to}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="px-3 py-2 rounded-md text-sm font-medium text-soft hover:bg-card-2 hover:text-gold"
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
             </div>
 
             <div className="pt-3 border-t border-soft flex flex-col gap-2.5">

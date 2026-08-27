@@ -77,3 +77,14 @@ export interface BookingFormData {
 }
 
 export type ModalType = 'booking' | 'elementorGuide' | 'legalNotice' | 'privacyPolicy' | 'terms' | null;
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  image: string;
+  date: string;
+  readTime?: string;
+  content: string;
+}
