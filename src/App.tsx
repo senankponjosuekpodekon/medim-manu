@@ -11,7 +11,7 @@ import { BlogPostPage } from './pages/BlogPostPage';
 import { ModalType } from './types';
 
 export default function App() {
-  const whatsappNumber = '+229 01 62 68 24 03';
+  const whatsappNumber = '+229 01 58 00 90 48';
   const [activeModal, setActiveModal] = useState<ModalType>(null);
 
   const handleOpenModal = (type: ModalType) => {
